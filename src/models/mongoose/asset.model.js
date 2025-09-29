@@ -20,9 +20,25 @@ const AssetSchema = new Schema(
     },
     acquisitionDate: { type: Date, required: true },
     acquisitionValue: { type: Number, required: true, min: 0 },
+
     // ! FALTA COMPLETAR ACA
+    responsible: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+    categories: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "Category",
+      },
+    ],
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+    toJSON: { virtuals: true },
+    toObject: { virtuals: true },
+  }
 );
 
 export const AssetModel = model("Asset", AssetSchema);
