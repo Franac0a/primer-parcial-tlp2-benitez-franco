@@ -1,4 +1,6 @@
 import { DataTypes } from "sequelize";
+import { AssetModel } from "./asset.model.js";
+import { CategoryModel } from "./category.model.js";
 
 export const AssetCategoryModel = sequelize.define("AssetCategory", {
   id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },
@@ -8,3 +10,15 @@ export const AssetCategoryModel = sequelize.define("AssetCategory", {
 // * N:M Asset ↔ Category through AssetCategory
 // * 'categories' (Asset) y 'assets' (Category)
 // ! FALTA COMPLETAR ACA
+
+AssetModel.belongsToMany(CategoryModel, {
+  through: AssetCategoryModel,
+  as: "categories",
+  foreignKey: "assetId",
+});
+
+CategoryModel.belongsToMany(AssetModel, {
+  through: AssetCategoryModel,
+  as: "assets",
+  foreignKey: "categoryId",
+});
